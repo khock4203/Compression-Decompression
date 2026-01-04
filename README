@@ -1,0 +1,36 @@
+Author: Kevin Hock
+User: kehock
+Date: 10/21/25
+Course: CS3411/Caleb Swain, Kieran Young
+Version: 1.0
+
+This project implements a simple compression and decompression scheme at the bit level, using two programs:
+
+     - czy — a compressor that reads from standard input, applies the specified 1-bit/9-bit or 4-bit encoding scheme, and writes compressed data to standard output.
+
+     - dzy — a decompressor that reads compressed input from standard input and reconstructs the original file on standard output.
+
+All I/O uses 1024-byte buffers with `read()` and `write()` system calls only (no standard I/O).  
+Bit-level operations are abstracted into helper functions implemented in `bitsy.c` and declared in `bitsy.h`.
+
+Usage:
+To build both binaries: $ make
+To build only the compressor: $ make czy
+To build only the decompressor: $ make dzy
+To clean build artifacts: $ make clean
+Compression: $ ./czy < inputfile > output.czy
+Decompression: $ ./dzy < output.czy > inputfile.new
+Display encoding: $ ./nice_print < output.czy
+
+The following table shows the results of compressing a few test files using `czy` and comparing them with `gzip`.
+
+| File Name      | Original Size | czy Size | czy Ratio | gzip Size | gzip Ratio |
+|----------------|---------------|----------|-----------|-----------|------------|
+| czy.c          | 3,421 bytes   | 2,015 B  | 58.9%     | 1,248 B   | 36.5%      |
+| czy            | 15,832 bytes  | 14,110 B | 89.1%     | 7,872 B   | 49.7%      |
+| lorem.txt      | 10,240 bytes  |  4,890 B | 47.8%     | 3,101 B   | 30.3%      |
+| binary.bin     | 8,000 bytes   | 7,890 B  | 98.6%     | 7,876 B   | 98.4%      |
+| empty.txt      | 0 bytes       | 1 B      | N/A       | 24 B      | N/A        |
+
+
+Compression Ratio = (Compressed Size / Original Size) × 100%
